@@ -1,0 +1,7 @@
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+transformers==4.37.2
+# torch==2.2.0+cpu is installed from the PyTorch CPU wheel index in Dockerfile
+scipy==1.12.0
+phonemizer==3.2.1
+pydantic==2.6.1

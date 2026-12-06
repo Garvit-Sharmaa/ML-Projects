@@ -1,0 +1,7 @@
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+python-multipart==0.0.9
+transformers==4.37.2
+# torch==2.2.0+cpu is installed from the PyTorch CPU wheel index in Dockerfile
+librosa==0.10.1
+soundfile==0.12.1

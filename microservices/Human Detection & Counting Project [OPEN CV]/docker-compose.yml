@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  surveillance-api:
+    build: .
+    ports:
+      - "8004:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1

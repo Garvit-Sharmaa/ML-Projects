@@ -1,0 +1,4 @@
+tweepy==4.14.0
+confluent-kafka==2.3.0
+flair==0.13.1
+python-dotenv==1.0.1

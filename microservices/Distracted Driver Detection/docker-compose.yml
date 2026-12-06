@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  distracted-driver-api:
+    build: .
+    ports:
+      - "8005:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    environment:
+      - PYTHONUNBUFFERED=1

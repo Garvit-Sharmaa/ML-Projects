@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  spark-job:
+    build: .
+    volumes:
+      - .:/app
+      - ./mlruns:/mlruns
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+    depends_on:
+      - mlflow
+
+  mlflow:
+    image: python:3.10-slim
+    command: >
+      bash -c "pip install --no-cache-dir mlflow==2.10.2 && 
+               mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow_data/mlflow.db --default-artifact-root /mlruns"
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/mlruns
+      - ./mlflow_data:/mlflow_data

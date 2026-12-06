@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  autopilot-api:
+    build: .
+    ports:
+      - "8014:8000"
+    volumes:
+      - ./src:/app/src
+    environment:
+      - PYTHONUNBUFFERED=1

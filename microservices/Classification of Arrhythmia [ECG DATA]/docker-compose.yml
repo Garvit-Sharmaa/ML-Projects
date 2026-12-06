@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  arrhythmia-api:
+    build: .
+    ports:
+      - "8006:8000"
+    volumes:
+      - ./Data:/app/Data
+      - ./models:/app/models
+    environment:
+      - PYTHONUNBUFFERED=1

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Face Recognition Surveillance</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #121212; color: #fff; text-align: center; margin: 0; padding: 20px; }
+        h1 { color: #00ffcc; }
+        .container { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .registration-panel { background: #1e1e1e; padding: 20px; border-radius: 10px; border: 1px solid #333; }
+        .video-panel { background: #1e1e1e; padding: 20px; border-radius: 10px; border: 1px solid #333; }
+        input, button { padding: 10px; margin: 5px; border-radius: 5px; border: none; }
+        button { background-color: #00ffcc; color: #000; font-weight: bold; cursor: pointer; }
+        button:hover { background-color: #00ccaa; }
+        #output-image { width: 100%; max-width: 800px; border-radius: 5px; border: 2px solid #00ffcc; display: none; }
+        #video-hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Real-Time Face Recognition Surveillance</h1>
+        
+        <div class="registration-panel">
+            <h2>1. Register Target</h2>
+            <form id="register-form">
+                <input type="text" id="target-name" placeholder="Target Name" required>
+                <input type="file" id="target-image" accept="image/*" required>
+                <button type="submit">Register Target</button>
+            </form>
+            <p id="register-status"></p>
+        </div>
+
+        <div class="video-panel">
+            <h2>2. Live Surveillance Feed</h2>
+            <button id="start-btn">Start Surveillance</button>
+            <button id="stop-btn" style="display: none;">Stop Surveillance</button>
+            <br><br>
+            <!-- Hidden video element to capture webcam -->
+            <video id="video-hidden" autoplay playsinline></video>
+            <!-- Canvas to draw output from websocket -->
+            <img id="output-image" alt="Surveillance Feed">
+        </div>
+    </div>
+
+    <script>
+        // Registration Form
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('target-name').value;
+            const file = document.getElementById('target-image').files[0];
+            const status = document.getElementById('register-status');
+            
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('file', file);
+            
+            status.innerText = "Registering...";
+            try {
+                const res = await fetch('/register', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                status.innerText = data.message;
+            } catch (err) {
+                status.innerText = "Error registering target.";
+            }
+        });
+
+        // WebRTC & WebSocket Streaming
+        let ws;
+        let stream;
+        let captureTimer = null;
+        let isStreaming = false;
+        const CAPTURE_INTERVAL_MS = 150;
+        const startBtn = document.getElementById('start-btn');
+        const stopBtn = document.getElementById('stop-btn');
+        const video = document.getElementById('video-hidden');
+        const outputImage = document.getElementById('output-image');
+        
+        // Hidden canvas to capture frames
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+
+        function startCaptureLoop() {
+            if (isStreaming) return;
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+            isStreaming = true;
+            captureAndSend();
+        }
+
+        function stopCaptureLoop() {
+            isStreaming = false;
+            if (captureTimer !== null) {
+                clearTimeout(captureTimer);
+                captureTimer = null;
+            }
+            video.removeEventListener('play', startCaptureLoop);
+        }
+
+        startBtn.addEventListener('click', async () => {
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'inline-block';
+            outputImage.style.display = 'inline-block';
+            
+            // 1. Get Webcam
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                video.srcObject = stream;
+                await video.play().catch(() => {});
+            } catch (err) {
+                startBtn.style.display = 'inline-block';
+                stopBtn.style.display = 'none';
+                outputImage.style.display = 'none';
+                alert("Error accessing webcam: " + err.message);
+                return;
+            }
+
+            // 2. Setup WebSocket
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            ws = new WebSocket(`${protocol}//${window.location.host}/ws/stream`);
+            
+            ws.onopen = () => {
+                console.log("WebSocket connected.");
+                // Start capture loop immediately if video is already playing, else wait for play event
+                if (!video.paused && video.readyState >= 2) {
+                    startCaptureLoop();
+                } else {
+                    video.addEventListener('play', startCaptureLoop, { once: true });
+                }
+            };
+            
+            ws.onmessage = (event) => {
+                // Receive annotated frame and set as img src
+                outputImage.src = event.data;
+            };
+            
+            ws.onclose = () => {
+                console.log("WebSocket closed.");
+                stopCaptureLoop();
+            };
+        });
+
+        function captureAndSend() {
+            if (!isStreaming) return;
+            if (ws && ws.readyState === WebSocket.OPEN && !video.paused && video.readyState >= 2) {
+                if (video.videoWidth > 0 && (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight)) {
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                }
+                // Draw current video frame to canvas
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                // Get base64 jpeg
+                const frameData = canvas.toDataURL('image/jpeg', 0.8);
+                // Send to backend
+                ws.send(frameData);
+            }
+            // Throttle frame capture to ~6-7 FPS instead of unthrottled 60 FPS
+            captureTimer = setTimeout(captureAndSend, CAPTURE_INTERVAL_MS);
+        }
+
+        stopBtn.addEventListener('click', () => {
+            startBtn.style.display = 'inline-block';
+            stopBtn.style.display = 'none';
+            outputImage.style.display = 'none';
+            
+            stopCaptureLoop();
+            if (ws) ws.close();
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        });
+    </script>
+</body>
+</html>

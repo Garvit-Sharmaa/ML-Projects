@@ -1,0 +1,6 @@
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+# torch==2.2.0+cpu is installed from the PyTorch CPU wheel index in Dockerfile
+pandas==2.2.0
+numpy==1.26.4
+scikit-learn==1.4.0

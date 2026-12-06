@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  speech-recognition-api:
+    build: .
+    ports:
+      - "8008:8000"
+    volumes:
+      - ./src:/app/src
+    environment:
+      - PYTHONUNBUFFERED=1

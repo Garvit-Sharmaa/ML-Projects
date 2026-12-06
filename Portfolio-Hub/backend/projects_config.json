@@ -1,0 +1,154 @@
+[
+  {
+    "id": "medical-chatbot",
+    "title": "Medical Chatbot",
+    "description": "Stateless NLP chatbot using FastAPI, PyTorch MLP, and NLTK.",
+    "directory": "../../microservices/Medical Chatbot [END 2 END] [NLP]",
+    "type": "nlp",
+    "status_url": "http://localhost:8000/docs"
+  },
+  {
+    "id": "twitter-sentiment",
+    "title": "Realtime Twitter Sentiment",
+    "description": "Event-Driven Kafka Architecture for streaming sentiment analysis (headless broker on port 9092).",
+    "directory": "../../microservices/Realtime Twitter Sentiment Analysis - NLP",
+    "type": "streaming",
+    "status_url": null
+  },
+  {
+    "id": "brain-tumor",
+    "title": "Brain Tumor Detection",
+    "description": "Asynchronous API & ONNX Export for CV classification.",
+    "directory": "../../microservices/BRAIN TUMOR DETECTION [END 2 END]",
+    "type": "cv",
+    "status_url": "http://localhost:8001/docs"
+  },
+  {
+    "id": "pyspark-loan",
+    "title": "Loan Prediction Pipeline",
+    "description": "Modular PySpark ETL + MLflow Tracking.",
+    "directory": "../../microservices/Machine Learning with PySpark - Loan Prediction - Classification",
+    "type": "data",
+    "status_url": "http://localhost:5000"
+  },
+  {
+    "id": "million-songs",
+    "title": "Song Recommender",
+    "description": "ALS Matrix Factorization + FAISS Vector Search.",
+    "directory": "../../microservices/Million Songs Dataset - Recommendation Engine",
+    "type": "recsys",
+    "status_url": "http://localhost:8016/docs"
+  },
+  {
+    "id": "anomaly-detection",
+    "title": "Stock Anomaly Detection",
+    "description": "Time Series Unsupervised Learning via Isolation Forests.",
+    "directory": "../../microservices/Anomaly Detection in Stock Prices",
+    "type": "data",
+    "status_url": "http://localhost:8002/docs"
+  },
+  {
+    "id": "moa-prediction",
+    "title": "MoA PyTorch Prediction",
+    "description": "Multi-Label Classification PyTorch MLP on Biological Data.",
+    "directory": "../../microservices/Mechanisms Of Action (MoA) Prediction",
+    "type": "data",
+    "status_url": "http://localhost:8003/docs"
+  },
+  {
+    "id": "face-surveillance",
+    "title": "Real-Time Face Surveillance",
+    "description": "Live WebSockets & PyTorch FaceNet tracking.",
+    "directory": "../../microservices/Human Detection & Counting Project [OPEN CV]",
+    "type": "cv",
+    "status_url": "http://localhost:8004/"
+  },
+  {
+    "id": "distracted-driver",
+    "title": "Distracted Driver API",
+    "description": "PyTorch ResNet50 Fleet Safety & Dashcam Monitoring.",
+    "directory": "../../microservices/Distracted Driver Detection",
+    "type": "cv",
+    "status_url": "http://localhost:8005/"
+  },
+  {
+    "id": "cardiology-diagnostics",
+    "title": "Cardiology Diagnostic API",
+    "description": "XGBoost & PCA Clinical ECG Arrhythmia Diagnostics.",
+    "directory": "../../microservices/Classification of Arrhythmia [ECG DATA]",
+    "type": "data",
+    "status_url": "http://localhost:8006/"
+  },
+  {
+    "id": "content-moderator",
+    "title": "Content Moderation API",
+    "description": "HuggingFace Transformers (unitary/toxic-bert) NLP Auto-Moderation.",
+    "directory": "../../microservices/Toxic Comment Classification - Multi Label - NLP",
+    "type": "nlp",
+    "status_url": "http://localhost:8007/"
+  },
+  {
+    "id": "speech-recognition",
+    "title": "Speech Recognition API",
+    "description": "Offline OpenAI Whisper Audio Transcription & Voice Recording.",
+    "directory": "../../microservices/Speech to Text - Speech Recognition",
+    "type": "nlp",
+    "status_url": "http://localhost:8008/"
+  },
+  {
+    "id": "neural-tts",
+    "title": "Neural TTS API",
+    "description": "Offline PyTorch VITS Speech Synthesis Engine.",
+    "directory": "../../microservices/Text to Speech - Speech Synthesis",
+    "type": "nlp",
+    "status_url": "http://localhost:8009/"
+  },
+  {
+    "id": "document-ai",
+    "title": "Document AI API",
+    "description": "Intelligent Document Processing using EasyOCR (PyTorch).",
+    "directory": "../../microservices/Image to Text Conversion & Extraction - OCR",
+    "type": "cv",
+    "status_url": "http://localhost:8010/"
+  },
+  {
+    "id": "summarization",
+    "title": "Abstractive Summarization API",
+    "description": "HuggingFace BART NLP Content Intelligence.",
+    "directory": "../../microservices/Text Summarization using Word Frequency - NLP",
+    "type": "nlp",
+    "status_url": "http://localhost:8011/"
+  },
+  {
+    "id": "colorization",
+    "title": "AI Colorization API",
+    "description": "Neural Image Restoration using OpenCV DNN & Caffe.",
+    "directory": "../../microservices/Colorize Black & white images [OPEN CV]",
+    "type": "cv",
+    "status_url": "http://localhost:8012/"
+  },
+  {
+    "id": "drowsiness",
+    "title": "Drowsiness Detection API",
+    "description": "Real-Time Fleet Monitoring WebSockets using Keras CNN.",
+    "directory": "../../microservices/Drowsiness detection [OPEN CV]",
+    "type": "cv",
+    "status_url": "http://localhost:8013/"
+  },
+  {
+    "id": "autopilot-vision",
+    "title": "Autopilot Vision API",
+    "description": "Autonomous Driving Telemetry with Edge Detection & Hough Transforms.",
+    "directory": "../../microservices/Lane Line Detection [OPEN CV]",
+    "type": "cv",
+    "status_url": "http://localhost:8014/"
+  },
+  {
+    "id": "action-recognition",
+    "title": "Action Recognition API",
+    "description": "Temporal Video Intelligence using Facebook Detectron2 R-CNN & PyTorch LSTM.",
+    "directory": "../../microservices/Human Activity Detection",
+    "type": "cv",
+    "status_url": "http://localhost:8015/"
+  }
+]

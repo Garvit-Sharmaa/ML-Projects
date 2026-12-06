@@ -1,0 +1,71 @@
+# ==============================================================================
+# ML Projects Portfolio - Master Gitignore
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Node.js & React (Portfolio Hub)
+# ------------------------------------------------------------------------------
+Portfolio-Hub/frontend/node_modules/
+Portfolio-Hub/frontend/.next/
+Portfolio-Hub/frontend/out/
+Portfolio-Hub/frontend/build/
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+
+# ------------------------------------------------------------------------------
+# Python & Machine Learning
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Model weights & Checkpoints (Do not commit massive binaries)
+*.pt
+*.pth
+*.onnx
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.pickle2
+*.sav
+*.caffemodel
+*.pb
+*.ckpt
+*.npy
+*.npz
+
+# MLflow tracking & Vector DB local storage
+mlruns/
+mlflow.db
+mlflow_data/
+enterprise_rag_system/qdrant_storage/
+enterprise_rag_system/data/qdrant_storage/
+
+# Jupyter & Editor/Backup clutter
+.ipynb_checkpoints/
+*.bak
+
+# ------------------------------------------------------------------------------
+# Big Data & Streaming
+# ------------------------------------------------------------------------------
+*.parquet
+*.csv
+*.rar
+*.zip
+*.mp4
+
+# ------------------------------------------------------------------------------
+# Local Notes & Planning Docs
+# ------------------------------------------------------------------------------
+mango_tier_ml_projects.md

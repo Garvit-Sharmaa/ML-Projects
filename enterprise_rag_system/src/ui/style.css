@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* Apply Inter strictly everywhere */
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* ANTI-SLOP MEASURES */
+
+/* 1. Kill rounded corners on all major layout containers and buttons */
+.stButton>button {
+    border-radius: 2px !important;
+    border: 1px solid #E5E7EB !important;
+    font-weight: 500 !important;
+}
+
+div[data-testid="stChatMessage"] {
+    border-radius: 0px !important;
+    border-left: 4px solid #0055FF; /* Functional visual cue instead of chat bubble */
+    background-color: transparent !important;
+    padding: 1rem 0 !important;
+}
+
+/* Strip avatars from chat messages (distracting/gimmicky in enterprise tools) */
+div[data-testid="stChatMessage"] div[data-testid="stChatMessageAvatar"] {
+    display: none !important;
+}
+
+/* 2. Remove unnecessary padding for higher density */
+.block-container {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+    max-width: 95% !important; /* Wide layout */
+}
+
+/* 3. Style the Evidence Pane to look like a strict data container */
+div[data-testid="stExpander"] {
+    border-radius: 0px !important;
+    border: 1px solid #D1D5DB !important;
+    box-shadow: none !important;
+}
+
+/* Monospace for chunks to emphasize technical data */
+code {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace !important;
+    background-color: #F3F4F6 !important;
+    color: #111827 !important;
+    padding: 0.2rem 0.4rem;
+    border-radius: 2px;
+}

@@ -1,0 +1,10 @@
+[theme]
+base="light"
+primaryColor="#0055FF" # Electric Blue for strict, functional accents
+backgroundColor="#FAFAFA" # Slightly off-white to reduce eye strain
+secondaryBackgroundColor="#F4F4F5" # High-contrast separation for panes
+textColor="#111827" # Deep charcoal, easier to read than pure black
+font="sans serif" # Overridden by custom CSS (Inter)
+
+[server]
+runOnSave=true # Hot reloading

@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  # Vector Database: Qdrant
+  # Chosen for high-performance vector similarity search. It supports hybrid search 
+  # (dense + sparse) natively, which is crucial for our enterprise requirements.
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant_rag
+    ports:
+      - "6333:6333" # REST API
+      - "6334:6334" # gRPC API
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    restart: always
+
+  # NOTE: In future sprints, we will add services for Airflow (webserver, scheduler, postgres) 
+  # and Ollama/vLLM here. For now, we establish the base infrastructure.
